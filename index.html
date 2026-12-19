@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuliia's Portfolio</title>
+<meta name="description" content="Yuliia's e-portfolio: Digital Marketing, TU Dublin Blanchardstown.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!--
+  HOW TO EDIT
+  - Text for each project lives in the <article class="page"> blocks below. Change the words between the tags.
+  - The "read before use" document is the <section class="docwin"> block near the end.
+  - Photos: put files in assets/photos/ with the names used in data-src (e.g. stlr-main.jpg).
+    If a file isn't there yet, the page shows an empty "Project photo" box instead.
+-->
+
+<div class="wall" aria-hidden="true"></div>
+
+<header class="menubar">
+  <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.4S3 13 3 8.1a3.7 3.7 0 0 1 7-1.8 3.7 3.7 0 0 1 7 1.8C17 13 10 17.4 10 17.4Z"/></svg>
+  <b id="appName">Finder</b>
+  <span class="mi" id="appMenus">File&nbsp;&nbsp; Edit&nbsp;&nbsp; View&nbsp;&nbsp; Go&nbsp;&nbsp; Window&nbsp;&nbsp; Help</span>
+  <span class="grow"></span>
+  <span class="status" aria-hidden="true">
+    <svg viewBox="0 0 20 16"><path d="M10 13.6 7.6 11a3.4 3.4 0 0 1 4.8 0Zm-4.7-5a6.7 6.7 0 0 1 9.4 0l-1.5 1.6a4.5 4.5 0 0 0-6.4 0Zm-2.7-2.8a10.5 10.5 0 0 1 14.8 0L15.9 7.4a8.3 8.3 0 0 0-11.8 0Z"/></svg>
+    <svg viewBox="0 0 28 14"><rect x="1" y="1.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".6"/><rect x="3" y="3.5" width="16" height="7" rx="1.5"/><rect x="24.5" y="5" width="1.8" height="4" rx=".9" opacity=".6"/></svg>
+    <svg viewBox="0 0 16 16"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10.3 10.3 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </span>
+  <span class="clock" id="clock"></span>
+</header>
+
+<main class="desktop" id="desktop">
+  <h1 class="welcome" id="welcome">
+    <span class="w1">Welcome to</span>
+    <span class="w2">Yuliia’s</span>
+    <span class="w3">Portfolio</span>
+  </h1>
+
+  <nav class="icons" aria-label="Desktop">
+    <button class="ic" data-open="stlr" title="Double-click to open">
+      <img src="assets/folders/stlr.png" alt="" width="110" height="89">
+      <span>Client Project - STLR</span>
+    </button>
+    <button class="ic" data-open="meraki" title="Double-click to open">
+      <img src="assets/folders/meraki.png" alt="" width="110" height="88">
+      <span>Meraki - Our Digital marketing agency</span>
+    </button>
+    <button class="ic" data-open="mixer-event" title="Double-click to open">
+      <img src="assets/folders/mixer.png" alt="" width="110" height="84">
+      <span>1st year 4th year Mixer event</span>
+    </button>
+    <button class="ic" data-open="read-before-use" title="Double-click to open">
+      <svg class="txt" viewBox="0 0 60 72" aria-hidden="true">
+        <defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2f8"/></linearGradient></defs>
+        <path d="M8 2h31l15 15v51a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="url(#dg)"/>
+        <path d="M39 2v13a2 2 0 0 0 2 2h13Z" fill="#d5dfec"/>
+        <path d="M14 22h32M14 28h32M14 34h32M14 40h20" stroke="#b9c6d8" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="6" y="49" width="48" height="15" fill="#3f6fb6"/>
+        <text x="30" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" letter-spacing=".8" fill="#fff">DOCX</text>
+      </svg>
+      <span>read before use</span>
+    </button>
+  </nav>
+  <p class="hint" id="hint">Double-click a folder to open it</p>
+</main>
+
+<!-- ===== Browser window ===== -->
+<section class="browser" id="browser" hidden aria-label="Browser">
+  <div class="tabbar">
+    <span class="lights">
+      <button class="l-close" id="bClose" aria-label="Close window"></button>
+      <button class="l-min" id="bMin" aria-label="Minimise to desktop"></button>
+      <button class="l-max" id="bMax" aria-label="Full size"></button>
+    </span>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <button class="newtab" id="newTab" aria-label="Open project in a new tab" aria-expanded="false">+</button>
+    <div class="ntmenu" id="ntMenu" hidden>
+      <div class="nth"><span>Open project in a new tab</span><button id="ntClose" aria-label="Close menu">×</button></div>
+      <div id="ntList"></div>
+    </div>
+  </div>
+  <div class="toolbar">
+    <button class="tb" id="back" aria-label="Back"><svg viewBox="0 0 16 16"><path d="M13 8H3m4-4L3 8l4 4"/></svg></button>
+    <button class="tb" id="fwd" aria-label="Forward"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+    <button class="tb" id="reload" aria-label="Back to top"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5V5h-2.5"/></svg></button>
+    <div class="omni"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5h6m3 0h1M3 11h1m3 0h6"/><circle cx="10.5" cy="5" r="1.6"/><circle cx="5.5" cy="11" r="1.6"/></svg><span id="url"></span></div>
+    <button class="tb hide-s" aria-label="Bookmark"><svg viewBox="0 0 16 16"><path d="m8 2 1.8 3.8 4.2.5-3.1 2.9.8 4.1L8 11.3l-3.7 2 .8-4.1L2 6.3l4.2-.5Z"/></svg></button>
+    <button class="tb hide-s" aria-label="More"><svg viewBox="0 0 16 16"><circle cx="8" cy="3.5" r=".9"/><circle cx="8" cy="8" r=".9"/><circle cx="8" cy="12.5" r=".9"/></svg></button>
+  </div>
+
+  <div class="viewwrap">
+    <div class="viewport" id="viewport">
+
+      <!-- ===== PROJECT 01: STLR ===== -->
+      <article class="page" data-id="stlr" data-tab="STLR" data-badge="S" data-label="Client Project - STLR" data-folder="assets/folders/stlr.png" hidden>
+        <div class="crumbs"><span><a href="#" class="todesk">Desktop</a> › Client Project</span><span class="mono">Project 01 / 03</span></div>
+        <div class="hero">
+          <div>
+            <p class="eyebrow mono">01 / Client project</p>
+            <h2>The New Era of STLR</h2>
+            <p class="lead">How a brief about low awareness became a student-powered communication plan that the client approved. STLR, TU Dublin's Student Transformative Learning Record, is growing every year, yet 62% of the students I surveyed had never heard of it. My research showed the real problem was not the message but the lack of people to carry it.</p>
+          </div>
+          <figure class="photo big fitlight zoomable"><img data-src="assets/photos/stlr/stlr-profile.jpg" alt="Mockup of the refreshed STLR Instagram profile, highlights and post templates"><figcaption class="cap">Mockup of the STLR Instagram refresh I designed for the launch</figcaption></figure>
+        </div>
+        <dl class="facts">
+          <div><dt>Client</dt><dd>STLR team, TU Dublin</dd></div>
+          <div><dt>Team</dt><dd>Yuliia Mishakina, Mark Inuwa</dd></div>
+          <div><dt>My role</dt><dd>Client contact, research, strategy, design</dd></div>
+          <div><dt>Outcome</dt><dd>Approved; continuing in semester 2</dd></div>
+        </dl>
+        <p class="privacy">Client and supervisor names are hidden on this page, including in the documents shown, to respect their privacy under GDPR. Their roles are used instead.</p>
+
+        <div class="approved">
+          <span class="mono">Client decision</span>
+          <p>"You have permission to proceed!"</p>
+          <span>STLR team, TU Dublin · December 2026</span>
+        </div>
+
+        <h3>The project at a glance</h3>
+        <ol class="journey">
+          <li><time>Oct</time><b>The brief</b><span>Mark and I read the brief, met the client and agreed a plan</span></li>
+          <li><time>Nov</time><b>Channel audit</b><span>I audited every STLR channel and benchmarked against UCO</span></li>
+          <li><time>Dec</time><b>Student survey</b><span>I designed and ran a survey: 37 students, 2–12 December</span></li>
+          <li class="key"><time>Dec</time><b>The turning point</b><span>STLR had worked with marketing students before, and little changed</span></li>
+          <li class="key"><time>Dec</time><b>The New Era</b><span>My proposal for a student-powered STLR, approved by the client</span></li>
+          <li><time>Jan</time><b>Launch and semester 2</b><span>Launch on 25 January 2027; we continue working with STLR next semester</span></li>
+        </ol>
+
+        <!-- ================= PART 1 ================= -->
+        <div class="part"><span class="mono">Part 1 · October</span><h3>Starting together</h3></div>
+        <p>Mark Inuwa and I started as a two-person consultancy. Together we worked through the brief, attended the first client meeting and agreed a signed project plan. From there I led the client communication and the research.</p>
+
+        <section class="art">
+          <header><span class="mono">Artefact 01 · 15–29 Oct 2026</span><h4>The brief, the first meeting and the plan</h4></header>
+          <div class="thumbs four">
+            <figure class="doc zoomable"><img data-src="assets/photos/stlr/brief-1.jpg" alt="Annotated client brief"><figcaption class="cap">The annotated brief</figcaption></figure>
+            <figure class="doc zoomable"><img data-src="assets/photos/stlr/initial-thoughts.jpg" alt="Initial Thoughts and Questions document"><figcaption class="cap">Questions before meeting the client</figcaption></figure>
+            <figure class="doc zoomable"><img data-src="assets/photos/stlr/meeting-minutes.jpg" alt="Client meeting minutes"><figcaption class="cap">Minutes with nine actions and owners</figcaption></figure>
+            <figure class="doc zoomable"><img data-src="assets/photos/stlr/project-plan.jpg" alt="Signed project plan"><figcaption class="cap">The signed project plan</figcaption></figure>
+          </div>
+          <div class="why cols">
+            <div><p class="lbl mono">What it is</p><p>Our handwritten notes on the brief, the questions we prepared, the minutes I sent after the 28 October meeting, and the project plan: three objectives (Discover, Define, Deliver), nine tasks, €0 budget.</p></div>
+            <div><p class="lbl mono">Why it's here</p><p>It shows how the project was framed before any content was made, and it is the baseline every later decision is measured against.</p></div>
+            <div><p class="lbl mono">What it shows</p><p>The brief describes a journey from awareness to participation. Lemon and Verhoef (2016) show that people move through a journey of stages and can drop out at any touchpoint, so we planned to find the weak step before proposing tactics. Writing out-of-scope items into the plan was our "contracting" stage (Block, 2023): it protected both sides.</p></div>
+          </div>
+        </section>
+
+        <!-- ================= PART 2 ================= -->
+        <div class="part"><span class="mono">Part 2 · November to December</span><h3>Finding the real problem</h3></div>
+        <p>The brief warned against assuming that "increased promotion alone" would fix STLR's reach. So before designing anything I set out to measure two things: where STLR is today, and what students actually know, want and notice.</p>
+
+        <section class="art">
+          <header><span class="mono">Artefact 02 · 15 Nov 2026</span><h4>Channel audit and benchmark</h4></header>
+          <div class="artgrid">
+            <div class="artimgs">
+              <div class="thumbs two">
+                <figure class="doc zoomable"><img data-src="assets/photos/stlr/task1-summary.jpg" alt="Channel audit summary page"></figure>
+                <figure class="doc zoomable"><img data-src="assets/photos/stlr/task1-chain.jpg" alt="Hypotheses and baseline page"></figure>
+              </div>
+              <p class="cap">Summary of findings, and a hypothesis for each step of the chain</p>
+            </div>
+            <div class="why">
+              <p class="lbl mono">What it is</p>
+              <p>A 17-page audit of the STLR web page, Instagram, LinkedIn, internal materials and Students' Union channels, rated red, amber or green, and benchmarked against the original STLR at the University of Central Oklahoma (UCO).</p>
+              <p class="lbl mono">What I found</p>
+              <ul class="dots">
+                <li>Instagram: 712 followers, about one post a month in 2026, 2–28 likes per post.</li>
+                <li>The only public web page still said the pilot was "currently ongoing".</li>
+                <li>STLR was called five different things across its own materials.</li>
+                <li>UCO has one getting-started guide, one social handle and a student ambassador group.</li>
+              </ul>
+              <p class="lbl mono">What it shows</p>
+              <p>The audit moved the problem from "students haven't heard of STLR" to "when they find it, nothing tells them clearly what it is or how to start". That is a value proposition problem: the benefits are never stated plainly (Kotler, Keller and Chernev, 2022).</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="art">
+          <header><span class="mono">Artefact 03 · designed 18 Nov, run 2–12 Dec 2026</span><h4>Student survey and what it told me</h4></header>
+          <div class="artgrid">
+            <div class="artimgs">
+              <div class="postcard zoomable"><img data-src="assets/photos/stlr/survey-qr.jpg" alt="Survey promotion graphic with QR code"><div class="pcbar"><i></i><i></i><i></i></div></div>
+              <p class="cap">The graphic I made to promote the survey in class</p>
+              <a class="btn" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=yxdjdkjpX06M7Nq8ji_V2iC5ekvBiPxNuY-fwBRPkchUN1g0OFlLMUhDTDBBTllJWUNZODUwSFM0TC4u" target="_blank" rel="noopener">See the survey questions ↗</a>
+            </div>
+            <div class="why">
+              <p class="lbl mono">What it is</p>
+              <p>A 25-question Microsoft Forms survey. Every question maps to one step of the chain, so the follow-up survey in March can show exactly what changed. I asked about awareness before explaining STLR so answers were not led, and tested knowledge with true/false statements rather than self-ratings (Saunders, Lewis and Thornhill, 2023).</p>
+              <p class="lbl mono">Who answered</p>
+              <p>37 students, mostly Year 3 Business students in Blanchardstown and Tallaght, reached through lecturers who already use STLR. Real awareness across TU Dublin is probably lower, so I treat these results as a first wave, not the final word.</p>
+            </div>
+          </div>
+
+          <div class="charts">
+            <div class="chart">
+              <p class="ct">Had students heard of STLR?</p>
+              <div class="bars">
+                <div class="hi"><span>Never heard of it</span><i style="--v:62"></i><b>62%</b></div>
+                <div><span>Heard the name, not sure what it is</span><i style="--v:24"></i><b>24%</b></div>
+                <div><span>Know what it is</span><i style="--v:14"></i><b>14%</b></div>
+              </div>
+              <p class="base">Base: 37 respondents</p>
+            </div>
+            <div class="chart">
+              <p class="ct">What stops them taking part</p>
+              <div class="bars">
+                <div class="hi"><span>Didn't know about it</span><i style="--v:56"></i><b>56%</b></div>
+                <div class="hi"><span>Don't know how to start</span><i style="--v:42"></i><b>42%</b></div>
+                <div><span>Don't understand what it is</span><i style="--v:25"></i><b>25%</b></div>
+                <div><span>Seems like extra work</span><i style="--v:14"></i><b>14%</b></div>
+                <div><span>No time</span><i style="--v:11"></i><b>11%</b></div>
+              </div>
+              <p class="base">Up to 3 choices · base: 36 respondents</p>
+            </div>
+            <div class="chart">
+              <p class="ct">Where they would notice STLR</p>
+              <div class="bars">
+                <div class="hi"><span>My lecturer, in class</span><i style="--v:81"></i><b>81%</b></div>
+                <div><span>My student email</span><i style="--v:50"></i><b>50%</b></div>
+                <div><span>Brightspace announcement</span><i style="--v:42"></i><b>42%</b></div>
+                <div><span>Class rep or class WhatsApp</span><i style="--v:19"></i><b>19%</b></div>
+                <div class="lo"><span>STLR Instagram</span><i style="--v:3"></i><b>3%</b></div>
+              </div>
+              <p class="base">Up to 3 choices · base: 36 respondents</p>
+            </div>
+            <div class="chart">
+              <p class="ct">What would motivate them</p>
+              <div class="bars">
+                <div class="hi"><span>Standing out to employers</span><i style="--v:70"></i><b>70%</b></div>
+                <div><span>A digital badge for LinkedIn</span><i style="--v:54"></i><b>54%</b></div>
+                <div><span>Recognition for things I already do</span><i style="--v:32"></i><b>32%</b></div>
+                <div><span>Help with placement or graduate applications</span><i style="--v:30"></i><b>30%</b></div>
+              </div>
+              <p class="base">Up to 3 choices · base: 37 respondents</p>
+            </div>
+          </div>
+          <p class="src">Source: my STLR student survey, wave 1, 2–12 December 2026.</p>
+
+          <div class="why">
+            <p class="lbl mono">What it shows</p>
+            <p>The survey disproved the obvious answer. Students do want STLR: 59% said they would take part. The barriers are not knowing about it and not knowing how to start, not time or effort. And the channel STLR relies on most, its own Instagram, is the one students notice least (3%). Lecturers are the most noticed (81%) and the most trusted (47%). This matches Rogers' (2003) work on how ideas spread: people adopt something new mainly through trusted people around them, not through broadcast channels.</p>
+          </div>
+          <p class="crit"><b>Looking critically.</b> This was a convenience sample: 37 students, mostly Year 3 Business students, reached through lecturers who already use STLR. Saunders, Lewis and Thornhill (2023) warn that a sample like this cannot be generalised to the whole population, and the students most likely to answer are the ones already closest to STLR. I therefore used it to find patterns and set a baseline for March, not to claim how every TU Dublin student feels, and the graduate interview was a way to check the patterns from a different angle.</p>
+        </section>
+
+        <!-- ================= PART 3 ================= -->
+        <div class="part"><span class="mono">Part 3 · December</span><h3>The turning point</h3></div>
+        <div class="turn">
+          <div>
+            <p>While analysing the results I spoke to our supervisor and discovered that STLR had worked with marketing students before, and nothing had really changed. That changed how I saw the project.</p>
+            <p>If students would take part but never hear about STLR, and the people they trust most have no time, then more content made by us would fade the moment we left. The problem was capacity: what STLR lacked was people to carry it, and another campaign would not fix that.</p>
+            <p>UCO, where STLR began, already has a student ambassador group whose purpose is to raise awareness of STLR among students. So I asked: why shouldn't TU Dublin? That question became <b>The New Era of STLR</b>.</p>
+          </div>
+          <blockquote>STLR didn't need more posts. It needed more people.</blockquote>
+        </div>
+
+        <div class="causes">
+          <div><b>1</b><p class="ct">No capacity</p><p>Nobody has time to take STLR to students, so awareness depends on individual lecturers.</p><span>62% never heard of it · Instagram posts about once a month</span></div>
+          <div><b>2</b><p class="ct">No clear story</p><p>Jargon, theory first and five different names, with no "how to start".</p><span>42% don't know how to start</span></div>
+          <div><b>3</b><p class="ct">No feedback loop</p><p>Students take part without knowing it, and the proof that employers value it stays hidden.</p><span>30% unsure if they have an achievement · 1 in 37 used it on LinkedIn</span></div>
+        </div>
+        <p class="src">The three root causes I identified, each linked to evidence from the audit and the survey.</p>
+
+        <div class="why">
+          <p class="lbl mono">What this shows about my learning</p>
+          <p>Schein (2016) argues that a consultant helps most by working out, together with the client, what the real problem is, rather than delivering the solution first asked for. This was the moment I understood that. My first draft of the idea, a discussion paper on student ambassadors written on 9 December, grew into the full proposal once I could back it with survey evidence.</p>
+        </div>
+
+        <!-- ================= PART 4 ================= -->
+        <div class="part"><span class="mono">Part 4 · December</span><h3>The proposal and the client's yes</h3></div>
+
+        <section class="art">
+          <header><span class="mono">Artefact 04 · December 2026</span><h4>The New Era of STLR</h4></header>
+          <div class="artgrid">
+            <div class="artimgs">
+              <figure class="doc zoomable"><img data-src="assets/photos/stlr/new-era-p1.jpg" alt="The New Era of STLR, first page"><figcaption class="cap">Page 1 of 11: everything the client needs in a page and a half</figcaption></figure>
+            </div>
+            <div class="why">
+              <p class="lbl mono">What it is</p>
+              <p>One short document that brings together the audit, the survey, the root causes, the proposal, a social media plan, a timeline and the two decisions I needed from the client. The detailed reports sit behind it in a shared folder.</p>
+              <div class="pillars">
+                <div><b>1</b><span><strong>STLR Student Ambassadors.</strong> Four to eight students run STLR's communication, as at UCO. The role already earns 10 STLR learner hours a year.</span></div>
+                <div><b>2</b><span><strong>A 2-minute lecturer kit.</strong> A 30-second video and ready-made messages, so lecturers can help without extra work.</span></div>
+                <div><b>3</b><span><strong>One clear story.</strong> "Get recognised for the skills you're already building", and three steps to start.</span></div>
+                <div><b>4</b><span><strong>Close the loop.</strong> Tell students when they earn an achievement and where to see it.</span></div>
+                <div><b>5</b><span><strong>Social media run by ambassadors.</strong> Reels first, made once and shared in class, email, Brightspace and Instagram.</span></div>
+              </div>
+              <p class="lbl mono">Why it's here</p>
+              <p>It is the strongest evidence of independent thinking in the project: a recommendation that goes beyond the brief, costs €0 and asks about 30 minutes a month of the client's time.</p>
+            </div>
+          </div>
+          <figure class="doc wide zoomable"><img data-src="assets/photos/stlr/new-era-timeline.jpg" alt="The New Era of STLR timeline"><figcaption class="cap">The timeline: build over Christmas, launch 25 January, pilot, then a follow-up survey in March</figcaption></figure>
+          <p class="crit"><b>Looking critically.</b> The ambassador idea is borrowed from UCO, a different university in a different system, so it may not transfer directly. It also depends on students volunteering and staying involved after the launch buzz fades. That is why I proposed it as a pilot with four to eight students, measured against the survey baseline, rather than a full roll-out, and why the role is tied to STLR learner hours so ambassadors get something back.</p>
+        </section>
+
+        <section class="art">
+          <header><span class="mono">Artefact 05 · December 2026</span><h4>Presenting it to the client</h4></header>
+          <div class="artgrid">
+            <div class="mail">
+              <div class="mbar"><span class="lights"><i></i><i></i><i></i></span><b>New message</b></div>
+              <div class="mhead">
+                <p><span>To</span>STLR Operations Lead, TU Dublin</p>
+                <p><span>From</span>Yuliia Mishakina</p>
+                <p class="att"><span>Attached</span><em>The_New_Era_of_STLR.docx</em></p>
+              </div>
+              <div class="mbody" tabindex="0" role="region" aria-label="Email to the client">
+                <p>Hi <span class="redact" aria-label="name hidden">Xxxxxx</span>,</p>
+                <p>I hope you're well. We've finished analysing the student survey, and we'd love to share what we found and what we think STLR should do next.</p>
+                <p>To make it quick, we've put everything into one short document, attached: The New Era of STLR. The first page and a half covers it all. The detailed reports (channel audit, survey findings, action plan, ambassador proposal and social media plan) are in this OneDrive folder if you'd like more detail: <u>STLR Integrated project</u>.</p>
+                <p>In short:</p>
+                <ul>
+                  <li>Students want what STLR offers: 59% would take part, and 70% are motivated by standing out to employers.</li>
+                  <li>But 62% had never heard of STLR. The main barriers are not knowing about it and not knowing how to start, not time or effort.</li>
+                  <li>Students notice lecturers, email and Brightspace far more than social media, and lecturers have very little time.</li>
+                </ul>
+                <p>Our proposal is to make STLR student-powered: a small team of STLR Student Ambassadors (as the University of Central Oklahoma already has), a 2-minute kit lecturers can use without extra work, one clear message, and a social media plan run by the ambassadors. It costs nothing and would take about 30 minutes a month of your time.</p>
+                <p>We'd love to get started straight away. If you're happy with the direction, we'll build everything over the Christmas break (templates, the first month of posts, the lecturer kit and the ambassador call-out), so it's ready to launch on Monday 25 January when students are back.</p>
+                <p>To do that, we'd need two things, ideally by Friday 18 December:</p>
+                <ol>
+                  <li>A yes or no to the direction and to piloting an ambassador programme.</li>
+                  <li>Access to the STLR Instagram through Meta Business Suite.</li>
+                </ol>
+                <p>We're happy to talk it through on a quick Teams call if that would help.</p>
+                <p>Kind regards,</p>
+              </div>
+            </div>
+            <div class="why">
+              <p class="lbl mono">What it is</p>
+              <p>The email I wrote to send the proposal, and the client's answer.</p>
+              <p class="lbl mono">Why it's here</p>
+              <p>Writing for a busy client is a professional skill in itself. The email gives the three findings, the proposal, the cost and a clear ask with a deadline, so the client can say yes without reading 11 pages first.</p>
+              <div class="replies">
+                <div class="reply yes"><i>S</i><div><b>STLR team, TU Dublin</b><p>"You have permission to proceed!"</p></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PART 5 ================= -->
+        <div class="part"><span class="mono">Part 5 · December to January</span><h3>Building the New Era</h3></div>
+        <p>With approval in place I set up an STLR account and started building the launch content myself, following the plan's brand rules: TU Dublin Dark Blue with Teal, Open Sans, the TU Dublin logo top or bottom right, and real photos rather than clip art.</p>
+
+        <section class="art">
+          <header><span class="mono">Artefact 06 · December 2026</span><h4>Profile refresh and story highlights</h4></header>
+          <figure class="mock zoomable"><img data-src="assets/photos/stlr/stlr-profile.jpg" alt="Mockup: STLR Instagram profile with new bio, highlights and post grid"></figure>
+          <p class="mocknote"><b>Mockup, not live yet.</b> Designed and ready in Canva; it goes live when the STLR team hands over the Instagram account for the launch.</p>
+          <div class="why cols">
+            <div><p class="lbl mono">What it is</p><p>A new bio built on the core message, four highlight covers (What is STLR?, How to start, Badges, Student stories) and a consistent post grid.</p></div>
+            <div><p class="lbl mono">Why it's here</p><p>The profile is where a curious student lands after scanning a QR code. It has to answer "what is this and how do I start" in seconds.</p></div>
+            <div><p class="lbl mono">What it shows</p><p>Each highlight answers one survey barrier: 56% didn't know what STLR is, and 42% didn't know how to start. Designing from evidence, not taste, is the habit I'm most proud of building.</p></div>
+          </div>
+        </section>
+
+        <section class="art">
+          <header><span class="mono">Artefact 07 · December 2026</span><h4>The story campaign</h4></header>
+          <figure class="mock zoomable"><img data-src="assets/photos/stlr/stlr-stories.jpg" alt="Mockup: four STLR Instagram stories on phones"></figure>
+          <p class="mocknote"><b>Mockup, not live yet.</b> Designed and ready in Canva; it goes live when the STLR team hands over the Instagram account for the launch.</p>
+          <div class="why cols">
+            <div><p class="lbl mono">What it is</p><p>The cover and end frame of the first reel ("STLR in 30 seconds"), a weekly "Don't forget your STLR" reminder with a link sticker, and a tagged-event story template.</p></div>
+            <div><p class="lbl mono">Why it's here</p><p>Short video was the format students said would explain STLR fastest (49%).</p></div>
+            <div><p class="lbl mono">What it shows</p><p>The reel is made once and used four times: on Instagram, played by lecturers in class, linked from Brightspace and shared in class WhatsApp groups. Tuten (2023) describes this kind of planned reuse as essential when a brand has little time and no budget.</p></div>
+          </div>
+        </section>
+
+        <section class="art">
+          <header><span class="mono">Artefact 08 · December 2026</span><h4>Post templates the ambassadors can reuse</h4></header>
+          <figure class="mock zoomable"><img data-src="assets/photos/stlr/stlr-posts.jpg" alt="Mockup: STLR post templates on a phone and as post cards"></figure>
+          <p class="mocknote"><b>Mockup, not live yet.</b> Designed and ready in Canva; it goes live when the STLR team hands over the Instagram account for the launch.</p>
+          <div class="why cols">
+            <div><p class="lbl mono">What it is</p><p>A "Did you know?" carousel, proof cards with real figures and quotes, a student spotlight and a tagged-event post, all built as Canva templates.</p></div>
+            <div><p class="lbl mono">Why it's here</p><p>Templates are what make the plan last. Ambassadors who are not designers can keep STLR consistent in one 2–3 hour session a month.</p></div>
+            <div><p class="lbl mono">What it shows</p><p>The proof cards answer the weakest result in the survey: only 32% believed employers value STLR. Putting the "457 badges" figure and an employer's words in front of students tackles that doubt directly.</p></div>
+          </div>
+        </section>
+
+        <section class="art">
+          <header><span class="mono">Artefact 09 · December 2026</span><h4>A Gold badge graduate's story</h4></header>
+          <div class="artgrid">
+            <div class="testi">
+              <p class="q">"I have had employers specifically ask me about it during interviews, and I've found that it can be a great conversation starter."</p>
+              <p class="q sm">"Looking back, I wish I had become more familiar with it from first year so I could have made the most of the opportunities available throughout my degree."</p>
+              <p class="who">David Gibson, Digital Marketing graduate, TU Dublin · STLR Gold</p>
+            </div>
+            <div class="why">
+              <p class="lbl mono">What it is</p>
+              <p>I reached out to a graduate who earned STLR Gold and asked him seven questions: how he first heard of STLR, what counted towards his record, what was confusing, whether employers asked about it, why most students don't take part, where he would have liked to hear about it, and what he would tell a first year. He agreed to share his name and a quote.</p>
+              <p class="lbl mono">What it shows</p>
+              <p>His answers matched my survey almost point for point: he only understood STLR in fourth year, he wished he had heard about it in first-year orientation and from lecturers, and he believes students skip it because they don't see the benefit. Hearing it from someone who used it makes the case far more persuasive than statistics alone. Berger (2014) finds that people trust peers more than brands, which is why his words now sit at the centre of the Student stories highlight.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= LEARNING ================= -->
+        <h3>What I'm taking from this project</h3>
+        <div class="scroll">
+          <table class="skills stack">
+            <thead><tr><th>Skill</th><th>Evidence</th><th>Where it transfers</th></tr></thead>
+            <tbody>
+              <tr><td>Client management</td><td>Minutes, a clear proposal email, a yes from the client</td><td>Agency account management</td></tr>
+              <tr><td>Research design</td><td>25-question survey mapped to a baseline; graduate interview</td><td>Market research and customer insight</td></tr>
+              <tr><td>Data analysis</td><td>37 responses turned into eight insights and three root causes</td><td>Marketing analytics and reporting</td></tr>
+              <tr><td>Strategic thinking</td><td>Proposing ambassadors instead of more content</td><td>Marketing strategy and consultancy</td></tr>
+              <tr><td>Social media design</td><td>Profile, highlights, stories and post templates</td><td>Social media and content roles</td></tr>
+              <tr><td>Brand governance</td><td>Content built to TU Dublin brand guidelines</td><td>Working within any brand's rules</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Reflection</h3>
+        <div class="refl full">
+          <p><b>What happened.</b> I went from a one-page brief to a proposal the client approved, backed by an audit, a survey, a graduate interview and launch-ready content. The start was not smooth. At first I was unsure what the client really wanted, and then the client did not reply to us for over a week, right when the survey should almost have been finished. Time was tight, and the client suggested waiting until next semester. I disagreed: we would not be back until February, and that would leave too little time to finish the project properly. Instead, I suggested making STLR a student-led society. I had seen that STLR had already worked with marketing students and little had changed afterwards, and the University of Central Oklahoma, where STLR started, already runs it with student ambassadors. With that idea on the table, we went ahead rather than waiting. I used Rolfe, Freshwater and Jasper's (2001) "What? So what? Now what?" questions to look back on it.</p>
+          <p><b>So what.</b> My biggest lesson was that the most useful thing a marketer can do is sometimes not to make more marketing. My instinct was to fix STLR's Instagram; the evidence showed Instagram was a symptom. Finding out that STLR had worked with marketing students before, and little had changed, pushed me to look for a solution that would outlast our project. I also learned that a recommendation is only as strong as the evidence behind it: the survey and David's story are what made the client say yes. Pushing back on the idea of waiting until February taught me something too. Being respectful with a client does not mean always agreeing; it means explaining clearly what a decision will cost and offering a way forward.</p>
+          <p><b>Now what.</b> Over Christmas I am building the first month of content, the lecturer kit and the ambassador call-out, and we will keep working with STLR next semester. In January I want to measure the launch against the baseline, and get better at presenting data as a clear story to a non-marketing audience.</p>
+          <p><b>For my career.</b> STLR was not my first client project, but it was the first one that made me stop and question a plan we had already agreed. Once the research showed that Instagram was not the real problem, I could have closed my eyes, delivered what we had planned and called the assignment finished. That would have been easier, and it would have been the wrong answer for the client. Instead, I said we would do something completely different, even though it meant extra work, and I built the case for it with evidence. That is the marketer I want to be, and the one employers are looking for: proactive, honest with the client, and focused on the result rather than the deliverable. Along the way the project gave me the everyday skills of agency and in-house roles: keeping a client relationship moving when replies are slow, designing research before recommending anything, turning data into a few clear insights, and writing a proposal a busy person can say yes to.</p>
+        </div>
+
+        <h3>What's next</h3>
+        <ul class="dots">
+          <li><b>Over Christmas:</b> templates, the first month of posts, the lecturer kit and the ambassador call-out, once Instagram access arrives through Meta Business Suite.</li>
+          <li><b>Monday 25 January 2027:</b> launch, followed by recruiting the first STLR Student Ambassadors.</li>
+          <li><b>Semester 2:</b> Mark and I continue working with the STLR team to run the pilot, measure it weekly and run a follow-up survey against the baseline in March.</li>
+        </ul>
+
+        <h3>References</h3>
+        <ol class="refs">
+          <li>Berger, J. (2014) 'Word of mouth and interpersonal communication: a review and directions for future research', <i>Journal of Consumer Psychology</i>, 24(4), pp. 586–607.</li>
+          <li>Block, P. (2023) <i>Flawless consulting: a guide to getting your expertise used</i>. 4th edn. Hoboken, NJ: Wiley.</li>
+          <li>Kotler, P., Keller, K.L. and Chernev, A. (2022) <i>Marketing management</i>. 16th edn. Harlow: Pearson.</li>
+          <li>Lemon, K.N. and Verhoef, P.C. (2016) 'Understanding customer experience throughout the customer journey', <i>Journal of Marketing</i>, 80(6), pp. 69–96.</li>
+          <li>Rogers, E.M. (2003) <i>Diffusion of innovations</i>. 5th edn. New York: Free Press.</li>
+          <li>Rolfe, G., Freshwater, D. and Jasper, M. (2001) <i>Critical reflection for nursing and the helping professions: a user's guide</i>. Basingstoke: Palgrave.</li>
+          <li>Saunders, M.N.K., Lewis, P. and Thornhill, A. (2023) <i>Research methods for business students</i>. 9th edn. Harlow: Pearson.</li>
+          <li>Schein, E.H. (2016) <i>Humble consulting: how to provide real help faster</i>. Oakland, CA: Berrett-Koehler.</li>
+          <li>Tuten, T.L. (2023) <i>Social media marketing</i>. 5th edn. London: Sage.</li>
+          <li>TU Dublin (2026) <i>What is STLR?</i> Available at: <a href="https://www.tudublin.ie/for-students/student-services-and-support/stlr/">https://www.tudublin.ie/for-students/student-services-and-support/stlr/</a> (Accessed: 18 November 2026).</li>
+          <li>University of Central Oklahoma (no date) <i>STLR Student Ambassadors</i>. Available at: <a href="https://ucore.uco.edu/stlr%20student%20ambassadors/home/">https://ucore.uco.edu/stlr%20student%20ambassadors/home/</a> (Accessed: 9 December 2026).</li>
+        </ol>
+
+        <footer class="pfoot"><a href="#" class="todesk">← Desktop</a><a href="#meraki" class="nextp" data-go="meraki">Next: Meraki →</a></footer>
+      </article>
+
+      <!-- ===== PROJECT 02: MERAKI ===== -->
+      <article class="page" data-id="meraki" data-tab="Meraki" data-badge="M" data-label="Meraki - Our Digital marketing agency" data-folder="assets/folders/meraki.png" hidden>
+        <div class="crumbs"><span><a href="#" class="todesk">Desktop</a> › Meraki</span><span class="mono">Project 02 / 03</span></div>
+        <div class="hero">
+          <div>
+            <p class="eyebrow mono">02 / Digital marketing agency</p>
+            <h2>Giving Meraki its look</h2>
+            <p class="lead">Meraki is the digital marketing agency that 13 of us run in final year at TU Dublin Blanchardstown. I was in the Brand team with Zhasmin Khok. I created Meraki's logo, the colour palette options and the visual identity, and then Zhasmin and I designed the agency pitch deck together. I also designed nine carousels for Instagram and Facebook, and for the last two weeks of term I was the one posting them.</p>
+          </div>
+          <figure class="photo big fit zoomable"><img data-src="assets/photos/meraki/brand-board.jpg" alt="Meraki brand board: fingerprint logo, four-colour palette, logo colourways, Poppins type and two carousel covers"><figcaption class="cap">The Meraki identity, from logo to carousel</figcaption></figure>
+        </div>
+        <dl class="facts">
+          <div><dt>Agency</dt><dd>13 students, 5 teams</dd></div>
+          <div><dt>My team</dt><dd>Brand, with Zhasmin Khok</dd></div>
+          <div><dt>My work</dt><dd>Logo, visual identity, pitch deck, carousels and posting</dd></div>
+          <div><dt>Budget</dt><dd>€0, organic only</dd></div>
+        </dl>
+        <p class="privacy">Meraki is a group project. This page shows only what I made, or made together with Zhasmin in the Brand team. Where someone else did the work, or we worked together, I say so.</p>
+
+        <h3>How my part unfolded</h3>
+        <ol class="journey">
+          <li><time>Sep</time><b>The brand thinking</b><span>I drafted a brand strategy worksheet for the team</span></li>
+          <li><time>Sep</time><b>Visual identity</b><span>My logo and five palette options; the group picked one</span></li>
+          <li class="key"><time>Sep</time><b>The agency pitch</b><span>A 16-slide deck, and my own slide cut from three to one</span></li>
+          <li><time>Oct</time><b>A plan we could keep</b><span>My draft to help the Social Media team</span></li>
+          <li><time>Oct–Dec</time><b>Nine carousels</b><span>59 slides for Instagram and Facebook</span></li>
+          <li class="key"><time>Dec</time><b>Posting them</b><span>Last two weeks of term: I posted every carousel</span></li>
+        </ol>
+
+        <!-- ================= PART 1 ================= -->
+        <div class="part"><span class="mono">Part 1 · September</span><h3>Finding the brand behind the word</h3></div>
+        <p>The name Meraki came from another member of the team. Before designing anything, I wanted us to agree what it should stand for as an agency, so I drafted answers to a brand strategy worksheet and shared them with the team as a starting point.</p>
+
+        <section class="art">
+          <header><span class="mono">Artefact 01 · September 2026</span><h4>Brand strategy worksheet</h4></header>
+          <div class="artgrid">
+            <div class="artimgs">
+              <div class="thumbs two">
+                <figure class="doc zoomable"><img data-src="assets/photos/meraki/worksheet-1.jpg" alt="Brand strategy worksheet, page 1: audience, desire and competition"></figure>
+                <figure class="doc zoomable"><img data-src="assets/photos/meraki/worksheet-2.jpg" alt="Brand strategy worksheet, page 2: differentiation, trust, story and purpose"></figure>
+              </div>
+              <p class="cap">My draft answers: audience, competition, story, voice, logo, type and colour</p>
+            </div>
+            <div class="why"><p class="lbl mono">What it is</p><p>A five-page worksheet covering who Meraki is for, who it competes with, its story, personality and voice, and what the logo, type and colours should communicate.</p><p class="lbl mono">Why it's here</p><p>It is the thinking the whole visual identity is built on, written before any design work.</p><p class="lbl mono">What it shows</p><ul class="dots"><li><b>Two audiences at once.</b> Meraki serves a real client, Feirm Co-op, and also has to show four audiences on four platforms (prospective Irish and international students, parents and future employers) that the course produces capable people.</li><li><b>A colour tension to resolve.</b> I recommended a blue close to TU Dublin's as the anchor for trust, with one warm accent as Meraki's own signature, instead of four unrelated brights used interchangeably.</li><li><b>One idea to build on.</b> My draft brand essence was about proving our work is real, not practice. The team agreed the positioning line <i>Real work. Not practice work.</i> It says the same thing, which gave the identity I designed one clear idea to support.</li></ul><p>Keller and Swaminathan (2020) argue that brand elements should be chosen for what they help people remember and what they mean. Agreeing the meaning first meant the logo and colours had a job to do.</p></div>
+          </div>
+        </section>
+
+        <!-- ================= PART 2 ================= -->
+        <div class="part"><span class="mono">Part 2 · September</span><h3>A logo like a fingerprint</h3></div>
+        <p>I turned those answers into Meraki's visual identity: the logo, a few colour palette options and the rules for using them. The whole group then voted on the palette, and Zhasmin helped me put it all into slides.</p>
+
+        <section class="art">
+          <header><span class="mono">Artefact 02 · September 2026</span><h4>Logo, colour and type</h4></header>
+          <div class="thumbs four">
+            <figure class="doc land zoomable"><img data-src="assets/photos/meraki/deck-10.jpg" alt="Visual identity slide: colour harmony and temperature contrast"></figure>
+            <figure class="doc land zoomable"><img data-src="assets/photos/meraki/deck-11.jpg" alt="Colour combinations slide: five options, number 5 chosen"></figure>
+            <figure class="doc land zoomable"><img data-src="assets/photos/meraki/deck-12.jpg" alt="Brand elements slide: primary and secondary colours with HEX, RGB and CMYK"></figure>
+            <figure class="doc land zoomable"><img data-src="assets/photos/meraki/deck-13.jpg" alt="Brand elements slide: logo in nine colour combinations"></figure>
+          </div>
+          <div class="why cols"><div><p class="lbl mono">What it is</p><p>My fingerprint mark and wordmark, the five colour combinations I put forward (the whole group chose number 5), the final palette with HEX, RGB and CMYK values, and the logo in nine colourways.</p></div><div><p class="lbl mono">Why it's here</p><p>It is my main contribution to Meraki, and everything else on this page, from the pitch to 59 slides of social media, is built from it.</p></div><div><p class="lbl mono">What it shows</p><p>The mark is a fingerprint because no two people think, work or create the same way. Dark Blue and Vivid Azure are the primaries, close to TU Dublin's identity; Dark Purple and Vivid Red are accents. Giving the group options instead of one answer meant the final choice was theirs, which made it easier for 13 people to use it consistently. Labrecque and Milne (2012) found that blue is linked with competence and red with excitement, which matches our two audiences: employers on LinkedIn need to trust us, and prospective students need a reason to stop scrolling. Purple sits between them and ties the blues and the red together.</p></div></div>
+          <p class="crit"><b>Looking critically.</b> Colour meanings are not universal. Labrecque and Milne's links between colour and personality come from US consumers and can shift with culture and context, and we never tested the palette with prospective students, so the final choice rests on theory and the group's vote rather than on audience evidence. Phillips, McQuarrie and Griffin (2014) show how strongly people respond to a brand's visual identity, and why it needs to stay consistent over time. That is why I defined how the colours are used, not just which colours they are. That consistency is something the whole team has to keep, not just the Brand team.</p>
+        </section>
+
+        <!-- ================= PART 3 ================= -->
+        <div class="part"><span class="mono">Part 3 · September</span><h3>Pitching the agency</h3></div>
+
+        <section class="art">
+          <header><span class="mono">Artefact 03 · September 2026</span><h4>The agency pitch deck</h4></header>
+          <figure class="mock zoomable"><img data-src="assets/photos/meraki/deck-mock.jpg" alt="Mockup: the Meraki pitch deck on a laptop, with the visual identity slides beside it"></figure>
+          <div class="carousel wide" aria-label="Meraki pitch deck, 16 slides">
+            <div class="track">
+              <figure class="zoomable"><img data-src="assets/photos/meraki/deck-01.jpg" alt="Meraki pitch, slide 1: title slide"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/deck-02.jpg" alt="Meraki pitch, slide 2: teams"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/deck-03.jpg" alt="Meraki pitch, slide 3: name"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/deck-04.jpg" alt="Meraki pitch, slide 4: goals"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/deck-05.jpg" alt="Meraki pitch, slide 5: our purpose"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/deck-06.jpg" alt="Meraki pitch, slide 6: our vision"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/deck-07.jpg" alt="Meraki pitch, slide 7: our mission"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/deck-08.jpg" alt="Meraki pitch, slide 8: values"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/deck-09.jpg" alt="Meraki pitch, slide 9: positioning and brand concept"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/deck-10.jpg" alt="Meraki pitch, slide 10: visual identity"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/deck-11.jpg" alt="Meraki pitch, slide 11: colour combinations"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/deck-12.jpg" alt="Meraki pitch, slide 12: brand elements: colours"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/deck-13.jpg" alt="Meraki pitch, slide 13: brand elements: logo"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/deck-14.jpg" alt="Meraki pitch, slide 14: proposed social media plan"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/deck-15.jpg" alt="Meraki pitch, slide 15: sample content"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/deck-16.jpg" alt="Meraki pitch, slide 16: why us?"></figure>
+            </div>
+            <div class="cnav"><button class="cprev" aria-label="Previous slides">‹</button><span class="ccount"></span><button class="cnext" aria-label="Next slides">›</button></div>
+          </div>
+          <div class="why cols"><div><p class="lbl mono">What it is</p><p>The 16-slide presentation Zhasmin and I designed for the agency pitch: teams, name, goals, purpose, vision, mission, values, positioning, visual identity, a social media plan, sample content and "why us?".</p></div><div><p class="lbl mono">Why it's here</p><p>It is the first long piece built entirely in the new identity, and the deck the whole agency pitched from.</p></div><div><p class="lbl mono">What it shows</p><p>A brand only works if it holds together across many pages. The deck uses one headline style, the same circle shapes from the logo, and alternates navy and azure slides so the pace changes without the look changing. Each slide carries one idea, so any of us could present it.</p></div></div>
+        </section>
+
+        <section class="art">
+          <header><span class="mono">Artefact 04 · September 2026</span><h4>My own slide: before and after</h4></header>
+          <p>Each of us had one slide in the pitch to introduce ourselves. My first draft ran to three.</p>
+          <div class="ba">
+            <div class="side">
+              <span class="tag">Before</span>
+              <div class="old">
+                <figure class="zoomable"><img data-src="assets/photos/meraki/old-1.jpg" alt="Old slide 1: who is Yuliia?"></figure>
+                <figure class="zoomable"><img data-src="assets/photos/meraki/old-2.jpg" alt="Old slide 2: placement experience"></figure>
+                <figure class="zoomable"><img data-src="assets/photos/meraki/old-3.jpg" alt="Old slide 3: design, insight and results"></figure>
+              </div>
+              <p class="num"><b>3</b> slides · <b>about 200</b> words</p>
+            </div>
+            <div class="side after">
+              <span class="tag">After</span>
+              <figure class="zoomable"><img data-src="assets/photos/meraki/final-slide.jpg" alt="Final slide: Yuliia, Digital Marketing Intern at Manzor Marketing, with placement results and three pieces of work as proof"></figure>
+              <p class="num"><b>1</b> slide · <b>about 45</b> words</p>
+              <ol class="changes">
+                <li><b>Paragraphs became labels.</b> Four skills and four headline facts, nothing to read aloud.</li>
+                <li><b>Proof became pictures.</b> The roll-up banner and audit handbook from my placement, my LinkedIn post with 103,517 impressions, and my student ID card design that won and became the college's official ID.</li>
+                <li><b>Results became one line.</b> Instagram views up 341%, LinkedIn impressions up 23.5% and TikTok views up 157% during my placement at Manzor Marketing.</li>
+                <li><b>My name became the visual.</b> Script on the brand red, so the slide is recognisably mine inside a shared deck.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="why cols"><div><p class="lbl mono">Why it's here</p><p>It is the clearest example of my own judgement improving inside a group project.</p></div><div><p class="lbl mono">What it shows</p><p>Mayer's (2021) coherence principle says people take in more when extra words and pictures are removed, not added. The first draft was correct but too long to take in while I was speaking. Cutting it to one slide forced me to decide what mattered most, and to let the work speak instead of describing it.</p></div></div>
+        </section>
+
+        <!-- ================= PART 4 ================= -->
+        <div class="part"><span class="mono">Part 4 · October</span><h3>A plan the team could actually keep up with</h3></div>
+
+        <section class="art">
+          <header><span class="mono">Artefact 05 · October 2026</span><h4>Content ideas and workload plan</h4></header>
+          <div class="artgrid">
+            <div class="artimgs">
+              <div class="thumbs three">
+                <figure class="doc zoomable"><img data-src="assets/photos/meraki/smideas-1.jpg" alt="Content ideas, page 1: reality check, themes and video ideas"></figure>
+                <figure class="doc zoomable"><img data-src="assets/photos/meraki/smideas-2.jpg" alt="Content ideas, page 2: post ideas, what to film at the event, keeping it manageable"></figure>
+                <figure class="doc zoomable"><img data-src="assets/photos/meraki/smideas-3.jpg" alt="Content ideas, page 3: example week"></figure>
+              </div>
+              <p class="cap">My draft for the team: themes, video and post ideas, and an example week</p>
+            </div>
+            <div class="why"><p class="lbl mono">What it is</p><p>Social media was run by the Social Media team, who were building the content calendar. I wanted to help them, so I drafted this proposal: content themes, nine video ideas, post ideas, what to film at the first-year event, and how to keep the workload realistic. I don't know how much of it they used at the start.</p><p class="lbl mono">What I noticed</p><p>Our plan added up to 18 to 20 posts a week across four platforms. For 13 students with other modules, that was never going to last, and it didn't: at the start of term we posted far less than we had planned. The workload was exactly why the plan needed a review. Building on Sarah's suggestion to film once and post everywhere, I showed how one video becomes a TikTok, a Reel and a Facebook video, and a quote from it becomes a carousel or a LinkedIn post. That would bring it down to 4 or 5 new pieces a week.</p><p class="lbl mono">What it shows</p><p>Tuten (2023) treats planned reuse of content as essential for brands with little time and no budget. The draft also covered consent: tell people at the start that we are filming and give anyone who would rather not appear an easy way to opt out. Posting picked up in the last two weeks of term: the Social Media team made the Reels, and I posted every carousel to Instagram and Facebook.</p></div>
+          </div>
+        </section>
+
+        <!-- ================= PART 5 ================= -->
+        <div class="part"><span class="mono">Part 5 · October to December</span><h3>Nine carousels, 59 slides</h3></div>
+        <p>I designed every slide below in Canva, in the Meraki identity. Seven of the carousels went live on Meraki's Instagram and Facebook, and for the last two weeks of term I was the one posting them, while the Social Media team made the Reels. Two more are designed and ready but have not gone out yet. Each platform has its own audience, so the carousels are grouped by who they are for.</p>
+        <figure class="mock zoomable"><img data-src="assets/photos/meraki/feed.jpg" alt="Mockup: the Meraki Instagram profile with the posted carousel covers in the grid"></figure>
+        <p class="mocknote"><b>All slides are my designs.</b> The phones and feed are mockups made to show how the carousels look in the app.</p>
+        <p class="swipehint"><span aria-hidden="true">👇</span> Swipe inside a phone, or click a slide to see it full size.</p>
+
+        <section class="art">
+          <header><span class="mono">Artefact 06 · Posted · Instagram</span><h4>Introducing the agency</h4></header>
+          <div class="phones"><div class="pwrap"><div class="igp ig" role="group" aria-label="Meet Meraki: Instagram carousel mockup, 6 slides"><div class="scr"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="hd"><img src="assets/photos/meraki/avatar.png" alt=""><div><b>meraki.</b><small>TU Dublin Blanchardstown</small></div><i>···</i></div><div class="media"><div class="slides"><figure class="zoomable"><img data-src="assets/photos/meraki/ig/meet-01.jpg" alt="Meet Meraki, slide 1 of 6: meet meraki"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/meet-02.jpg" alt="Meet Meraki, slide 2 of 6: first, the name"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/meet-03.jpg" alt="Meet Meraki, slide 3 of 6: why it fits"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/meet-04.jpg" alt="Meet Meraki, slide 4 of 6: a logo like a fingerprint"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/meet-05.jpg" alt="Meet Meraki, slide 5 of 6: 13 students, 5 teams"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/meet-06.jpg" alt="Meet Meraki, slide 6 of 6: real work, not practice work"></figure></div><span class="n">1/6</span><button class="arr p" aria-label="Previous slide" disabled>‹</button><button class="arr nx" aria-label="Next slide">›</button></div><div class="acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12Zm0 0 1 7-5-2.3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l7 2.5L13 21Zm-11 9.5L21 4"/></svg><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sp"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21Z"/></svg></div><p class="capt"><b>meraki.</b> Meet Meraki: 13 students, 5 teams, one agency. Swipe to find out what the name means.</p></div></div><p class="pt">Meet Meraki<span class="meta"><span class="chip ig">Instagram</span>6 slides</span></p></div><div class="pwrap"><div class="igp ig" role="group" aria-label="Our work: Instagram carousel mockup, 5 slides"><div class="scr"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="hd"><img src="assets/photos/meraki/avatar.png" alt=""><div><b>meraki.</b><small>TU Dublin Blanchardstown</small></div><i>···</i></div><div class="media"><div class="slides"><figure class="zoomable"><img data-src="assets/photos/meraki/ig/work-01.jpg" alt="Our work, slide 1 of 5: our work"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/work-02.jpg" alt="Our work, slide 2 of 5: our best work"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/work-03.jpg" alt="Our work, slide 3 of 5: more projects"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/work-04.jpg" alt="Our work, slide 4 of 5: and more"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/work-05.jpg" alt="Our work, slide 5 of 5: want to see more?"></figure></div><span class="n">1/5</span><button class="arr p" aria-label="Previous slide" disabled>‹</button><button class="arr nx" aria-label="Next slide">›</button></div><div class="acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12Zm0 0 1 7-5-2.3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l7 2.5L13 21Zm-11 9.5L21 4"/></svg><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="sp"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21Z"/></svg></div><p class="capt"><b>meraki.</b> Projects and placements from our team of final-year Digital Marketing students. Swipe to see what we have made.</p></div></div><p class="pt">Our work<span class="meta"><span class="chip ig">Instagram</span>5 slides</span></p></div><div class="pwrap"><div class="igp ig" role="group" aria-label="Meet the team: Instagram carousel mockup, 7 slides"><div class="scr"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="hd"><img src="assets/photos/meraki/avatar.png" alt=""><div><b>meraki.</b><small>TU Dublin Blanchardstown</small></div><i>···</i></div><div class="media"><div class="slides"><figure class="zoomable"><img data-src="assets/photos/meraki/ig/team-01.jpg" alt="Meet the team, slide 1 of 7: meet the team"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/team-02.jpg" alt="Meet the team, slide 2 of 7: brand team"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/team-03.jpg" alt="Meet the team, slide 3 of 7: client communication"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/team-04.jpg" alt="Meet the team, slide 4 of 7: strategy and research"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/team-05.jpg" alt="Meet the team, slide 5 of 7: creative team"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/team-06.jpg" alt="Meet the team, slide 6 of 7: support team"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/team-07.jpg" alt="Meet the team, slide 7 of 7: 13 students. 5 teams. 1 agency."></figure></div><span class="n">1/7</span><button class="arr p" aria-label="Previous slide" disabled>‹</button><button class="arr nx" aria-label="Next slide">›</button></div><div class="acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12Zm0 0 1 7-5-2.3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l7 2.5L13 21Zm-11 9.5L21 4"/></svg><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sp"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21Z"/></svg></div><p class="capt"><b>meraki.</b> Meet the 13 students behind Meraki, team by team.</p></div></div><p class="pt">Meet the team<span class="meta"><span class="chip ig">Instagram</span>7 slides</span></p></div></div>
+          <div class="why cols"><div><p class="lbl mono">Who it's for</p><p>Prospective Irish students and their parents, our Instagram audience.</p></div><div><p class="lbl mono">Why it's here</p><p>These three introduce Meraki in the order a stranger needs it: what the agency is and what its name means, what we have made, and who is behind it.</p></div><div><p class="lbl mono">What it shows</p><p>Each carousel follows the same shape: a cover that makes a promise, one idea per slide, and a call to follow at the end. "Our work" lets the class's real projects and placements do the persuading, and the team carousel puts faces to the agency, one slide per team, because people trust a course more when they can see the students on it.</p></div></div>
+        </section>
+
+        <section class="art">
+          <header><span class="mono">Artefact 07 · Posted · Facebook</span><h4>For international students</h4></header>
+          <div class="phones two"><div class="pwrap"><div class="igp fb" role="group" aria-label="Coming from abroad? Start here: Facebook carousel mockup, 6 slides"><div class="scr"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="hd"><img src="assets/photos/meraki/avatar.png" alt=""><div><b>Meraki</b><small>Just now · Public</small></div><i>···</i></div><p class="capt top">Coming from abroad? Digital Marketing at TU Dublin Blanchardstown starts here. Questions? Send us a message.</p><div class="media"><div class="slides"><figure class="zoomable"><img data-src="assets/photos/meraki/ig/abroad-01.jpg" alt="Coming from abroad? Start here, slide 1 of 6: coming from abroad? start here"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/abroad-02.jpg" alt="Coming from abroad? Start here, slide 2 of 6: a campus that welcomes you"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/abroad-03.jpg" alt="Coming from abroad? Start here, slide 3 of 6: life on our campus"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/abroad-04.jpg" alt="Coming from abroad? Start here, slide 4 of 6: why digital marketing?"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/abroad-05.jpg" alt="Coming from abroad? Start here, slide 5 of 6: learn by doing"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/abroad-06.jpg" alt="Coming from abroad? Start here, slide 6 of 6: your next chapter starts here"></figure></div><span class="n">1/6</span><button class="arr p" aria-label="Previous slide" disabled>‹</button><button class="arr nx" aria-label="Next slide">›</button></div><div class="dotrow"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="fbacts"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21H4V10h3Zm0-10 4-8a2.5 2.5 0 0 1 2.5 2.5V9h5.4a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 17.6 21H7"/></svg>Like</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12Zm0 0 1 7-5-2.3"/></svg>Comment</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7v-4c-6 0-9 2-11 5 1-6 4-10 11-11Z"/></svg>Share</span></div></div></div><p class="pt">Coming from abroad? Start here<span class="meta"><span class="chip fb">Facebook</span>6 slides</span></p></div><div class="pwrap"><div class="igp fb" role="group" aria-label="What TU Dublin can help you with: Facebook carousel mockup, 9 slides"><div class="scr"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="hd"><img src="assets/photos/meraki/avatar.png" alt=""><div><b>Meraki</b><small>Just now · Public</small></div><i>···</i></div><p class="capt top">Just arrived? These are the things the university itself can sort out for you. Save it, and send it to someone who has just landed.</p><div class="media"><div class="slides"><figure class="zoomable"><img data-src="assets/photos/meraki/ig/intl-01.jpg" alt="What TU Dublin can help you with, slide 1 of 9: what TU Dublin can help you with"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/intl-02.jpg" alt="What TU Dublin can help you with, slide 2 of 9: the student hub"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/intl-03.jpg" alt="What TU Dublin can help you with, slide 3 of 9: the two letters you will need"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/intl-04.jpg" alt="What TU Dublin can help you with, slide 4 of 9: registering your permission"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/intl-05.jpg" alt="What TU Dublin can help you with, slide 5 of 9: the international office"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/intl-06.jpg" alt="What TU Dublin can help you with, slide 6 of 9: a doctor on campus"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/intl-07.jpg" alt="What TU Dublin can help you with, slide 7 of 9: someone to talk to"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/intl-08.jpg" alt="What TU Dublin can help you with, slide 8 of 9: the students' union"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/intl-09.jpg" alt="What TU Dublin can help you with, slide 9 of 9: save this, share it"></figure></div><span class="n">1/9</span><button class="arr p" aria-label="Previous slide" disabled>‹</button><button class="arr nx" aria-label="Next slide">›</button></div><div class="dotrow"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="fbacts"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21H4V10h3Zm0-10 4-8a2.5 2.5 0 0 1 2.5 2.5V9h5.4a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 17.6 21H7"/></svg>Like</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12Zm0 0 1 7-5-2.3"/></svg>Comment</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7v-4c-6 0-9 2-11 5 1-6 4-10 11-11Z"/></svg>Share</span></div></div></div><p class="pt">What TU Dublin can help you with<span class="meta"><span class="chip fb">Facebook</span>9 slides</span></p></div></div>
+          <div class="why cols"><div><p class="lbl mono">Who it's for</p><p>Prospective international students, our Facebook audience.</p></div><div><p class="lbl mono">Why it's here</p><p>The first carousel answers "why here?"; the second answers "what happens when I arrive?". Together they cover the decision and the first weeks.</p></div><div><p class="lbl mono">What it shows</p><p>The second carousel is practical help, not promotion: the two registration letters, registering your immigration permission, the International Office contacts, the health centre and someone to talk to. Every information slide points readers back to tudublin.ie, because details such as opening hours change during the year. Hollebeek and Macky (2019) show that content which is genuinely useful builds trust in a brand, rather than trying to persuade directly.</p></div></div>
+        </section>
+
+        <section class="art">
+          <header><span class="mono">Artefact 08 · Posted · Instagram</span><h4>Being useful when it matters</h4></header>
+          <div class="phones two"><div class="pwrap"><div class="igp ig" role="group" aria-label="Help and support at TU Dublin: Instagram carousel mockup, 9 slides"><div class="scr"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="hd"><img src="assets/photos/meraki/avatar.png" alt=""><div><b>meraki.</b><small>TU Dublin Blanchardstown</small></div><i>···</i></div><div class="media"><div class="slides"><figure class="zoomable"><img data-src="assets/photos/meraki/ig/support-01.jpg" alt="Help and support at TU Dublin, slide 1 of 9: you don't have to figure it out alone"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/support-02.jpg" alt="Help and support at TU Dublin, slide 2 of 9: the student hub"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/support-03.jpg" alt="Help and support at TU Dublin, slide 3 of 9: student counselling"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/support-04.jpg" alt="Help and support at TU Dublin, slide 4 of 9: student health centre"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/support-05.jpg" alt="Help and support at TU Dublin, slide 5 of 9: students' union advice"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/support-06.jpg" alt="Help and support at TU Dublin, slide 6 of 9: if money is tight"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/support-07.jpg" alt="Help and support at TU Dublin, slide 7 of 9: help with the actual work"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/support-08.jpg" alt="Help and support at TU Dublin, slide 8 of 9: outside office hours"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/support-09.jpg" alt="Help and support at TU Dublin, slide 9 of 9: save this for later"></figure></div><span class="n">1/9</span><button class="arr p" aria-label="Previous slide" disabled>‹</button><button class="arr nx" aria-label="Next slide">›</button></div><div class="acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12Zm0 0 1 7-5-2.3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l7 2.5L13 21Zm-11 9.5L21 4"/></svg><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sp"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21Z"/></svg></div><p class="capt"><b>meraki.</b> You don't have to figure it out alone. Who to go to at TU Dublin, and what costs nothing.</p></div></div><p class="pt">Help and support at TU Dublin<span class="meta"><span class="chip ig">Instagram</span>9 slides</span></p></div><div class="pwrap"><div class="igp ig" role="group" aria-label="Good luck with the exams: Instagram carousel mockup, 5 slides"><div class="scr"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="hd"><img src="assets/photos/meraki/avatar.png" alt=""><div><b>meraki.</b><small>TU Dublin Blanchardstown</small></div><i>···</i></div><div class="media"><div class="slides"><figure class="zoomable"><img data-src="assets/photos/meraki/ig/exams-01.jpg" alt="Good luck with the exams, slide 1 of 5: good luck with the exams"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/exams-02.jpg" alt="Good luck with the exams, slide 2 of 5: test yourself, don't reread"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/exams-03.jpg" alt="Good luck with the exams, slide 3 of 5: little and often beats cramming"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/exams-04.jpg" alt="Good luck with the exams, slide 4 of 5: sleep is revision too"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/exams-05.jpg" alt="Good luck with the exams, slide 5 of 5: now go and sit them"></figure></div><span class="n">1/5</span><button class="arr p" aria-label="Previous slide" disabled>‹</button><button class="arr nx" aria-label="Next slide">›</button></div><div class="acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12Zm0 0 1 7-5-2.3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l7 2.5L13 21Zm-11 9.5L21 4"/></svg><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><span class="sp"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21Z"/></svg></div><p class="capt"><b>meraki.</b> Good luck with the exams from all of us at Meraki. Swipe for what actually helps.</p></div></div><p class="pt">Good luck with the exams<span class="meta"><span class="chip ig">Instagram</span>5 slides</span></p></div></div>
+          <div class="why cols"><div><p class="lbl mono">Who it's for</p><p>Current and future students, posted around exam season.</p></div><div><p class="lbl mono">Why it's here</p><p>These are the posts I would most want to receive as a student, and the ones most likely to be saved and shared.</p></div><div><p class="lbl mono">What it shows</p><p>"Help and support" lists who to go to and what costs nothing. "Good luck with the exams" mixes humour with study advice that matches learning research: practice testing and spreading revision out are two of the most effective techniques students can use (Dunlosky et al., 2013). Both closing slides ask people to save or share, which links back to my worksheet: saves and shares are a better sign than likes that a post felt worth something.</p></div></div>
+        </section>
+
+        <section class="art">
+          <header><span class="mono">Artefact 09 · Designed, not posted yet · Instagram</span><h4>The agency's story</h4></header>
+          <div class="phones two"><div class="pwrap"><div class="igp ig" role="group" aria-label="How we built Meraki: Instagram carousel mockup, 6 slides"><div class="scr"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="hd"><img src="assets/photos/meraki/avatar.png" alt=""><div><b>meraki.</b><small>TU Dublin Blanchardstown</small></div><i>···</i></div><div class="media"><div class="slides"><figure class="zoomable"><img data-src="assets/photos/meraki/ig/built-01.jpg" alt="How we built Meraki, slide 1 of 6: how we built meraki"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/built-02.jpg" alt="How we built Meraki, slide 2 of 6: it started in class"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/built-03.jpg" alt="How we built Meraki, slide 3 of 6: 5 teams, 1 plan"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/built-04.jpg" alt="How we built Meraki, slide 4 of 6: from theory to practice"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/built-05.jpg" alt="How we built Meraki, slide 5 of 6: meraki means soul"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/built-06.jpg" alt="How we built Meraki, slide 6 of 6: Real work. Not practice work."></figure></div><span class="n">1/6</span><button class="arr p" aria-label="Previous slide" disabled>‹</button><button class="arr nx" aria-label="Next slide">›</button></div><div class="acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12Zm0 0 1 7-5-2.3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l7 2.5L13 21Zm-11 9.5L21 4"/></svg><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sp"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21Z"/></svg></div><p class="capt"><b>meraki.</b> 13 students. 1 agency. Zero templates. It started in class with one question: what if we used it for real?</p></div></div><p class="pt">How we built Meraki<span class="meta"><span class="chip ig">Instagram</span>6 slides · <b class="notyet">not posted yet</b></span></p></div><div class="pwrap"><div class="igp ig" role="group" aria-label="No two of us think alike: Instagram carousel mockup, 6 slides"><div class="scr"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="hd"><img src="assets/photos/meraki/avatar.png" alt=""><div><b>meraki.</b><small>TU Dublin Blanchardstown</small></div><i>···</i></div><div class="media"><div class="slides"><figure class="zoomable"><img data-src="assets/photos/meraki/ig/alike-01.jpg" alt="No two of us think alike, slide 1 of 6: no two of us think alike"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/alike-02.jpg" alt="No two of us think alike, slide 2 of 6: meet the 5 teams"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/alike-03.jpg" alt="No two of us think alike, slide 3 of 6: what we do best"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/alike-04.jpg" alt="No two of us think alike, slide 4 of 6: our values"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/alike-05.jpg" alt="No two of us think alike, slide 5 of 6: why us?"></figure><figure class="zoomable"><img data-src="assets/photos/meraki/ig/alike-06.jpg" alt="No two of us think alike, slide 6 of 6: Our work. Your success."></figure></div><span class="n">1/6</span><button class="arr p" aria-label="Previous slide" disabled>‹</button><button class="arr nx" aria-label="Next slide">›</button></div><div class="acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12Zm0 0 1 7-5-2.3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l7 2.5L13 21Zm-11 9.5L21 4"/></svg><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sp"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21Z"/></svg></div><p class="capt"><b>meraki.</b> Five teams, one agency, and no two of us think alike. Here is what we do best and what we stand for.</p></div></div><p class="pt">No two of us think alike<span class="meta"><span class="chip ig">Instagram</span>6 slides · <b class="notyet">not posted yet</b></span></p></div></div>
+          <p class="mocknote"><b>Not posted yet.</b> Both carousels are designed and ready in Canva but have not gone out on Meraki's accounts.</p>
+          <div class="why cols"><div><p class="lbl mono">What it is</p><p>"How we built Meraki" tells the story from the classroom to a working agency. "No two of us think alike" introduces the five teams, what we do best and our values.</p></div><div><p class="lbl mono">Why it's here</p><p>They show the storytelling side of my design work, beyond information posts.</p></div><div><p class="lbl mono">What it shows</p><p>Both follow the same structure as the posted carousels, so they can go out at any time and still look like part of one feed. Having posts ready ahead of time is exactly what the workload plan was asking for.</p></div></div>
+        </section>
+        <p class="crit"><b>Looking critically.</b> I can show what I designed, but not yet how well it worked. We did not track reach, saves or shares for each carousel, and two weeks of regular posting is too little data to compare them. So I cannot yet say whether the useful posts (help, exams, international students) did better than the posts about the agency, which is the question a real client would ask first. Measuring that is the next step, and it is the habit I took from my STLR survey: set a baseline before you post.</p>
+
+        <!-- ================= LEARNING ================= -->
+        <h3>What I'm taking from Meraki</h3>
+        <p>Presenting our pitch three times changed me more than anything else in Meraki. It taught me to stop over-explaining and get straight to the point: what I can bring to a team, work or a placement.</p>
+        <div class="scroll">
+          <table class="skills stack">
+            <thead><tr><th>Skill</th><th>Evidence</th><th>Where it transfers</th></tr></thead>
+            <tbody>
+              <tr><td>Brand strategy</td><td>Brand worksheet: audiences, voice, colour reasoning</td><td>Brand and positioning work for any client</td></tr>
+              <tr><td>Visual identity</td><td>Fingerprint logo, five palette options, nine colourways</td><td>Brand design; briefing designers</td></tr>
+              <tr><td>Presentation design</td><td>16-slide pitch; my slide cut from 3 to 1</td><td>Pitches and client presentations</td></tr>
+              <tr><td>Presenting</td><td>Presented the Meraki pitch three times</td><td>Interviews, placements, client meetings</td></tr>
+              <tr><td>Social media design</td><td>9 carousels, 59 slides, two platforms</td><td>Social media and content roles</td></tr>
+              <tr><td>Social media management</td><td>Posted every carousel to Instagram and Facebook in the last two weeks of term</td><td>Running a brand's accounts day to day</td></tr>
+              <tr><td>Content planning</td><td>Workload plan: 18–20 posts a week down to 4–5 new pieces</td><td>Helping run a brand's content calendar</td></tr>
+              <tr><td>Useful content</td><td>Practical slides that point readers to official TU Dublin sources</td><td>Content marketing that builds trust</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Reflection</h3>
+        <div class="refl full">
+          <p><b>What happened.</b> In a 13-person agency I was in the two-person Brand team. I drafted the brand strategy worksheet, created Meraki's logo and visual identity, and gave the group five palette options to choose from. Zhasmin and I then built the 16-slide pitch deck, which we presented three times. I drafted a content plan to help the Social Media team, designed nine carousels, and for the last two weeks of term I posted every carousel to Instagram and Facebook. I used Rolfe, Freshwater and Jasper's (2001) "What? So what? Now what?" questions to look back on it.</p>
+          <p><b>So what.</b> Designing for a team is different from designing for myself. Every choice had to make sense to 12 other people, so I learned to explain decisions by audience and evidence (blue for trust, red for attention) rather than taste, and to offer options instead of one answer so the group owned the final choice. Cutting my own slide from three to one taught me that editing is part of design, and that it is harder to cut my own work than someone else's.</p>
+          <p>The biggest lesson was about communication. Our slow start on social media was not because people didn't care. Nobody was sure what to post, when, or how. With 13 people we spent a lot of time going round in circles, waiting for a decision everyone agreed on, and nothing went out in the meantime. Salas et al. (2015) name communication and coordination among the core conditions for good teamwork, and our problem was exactly a coordination gap: everyone was willing, but nobody knew whose job it was. The workload plan showed me that a strategy the team cannot keep up with is not a strategy, and the last two weeks showed me that once one person clearly owns a task, things move quickly.</p>
+          <p>Presenting the pitch three times felt frustrating at the time, and I was honestly upset about it. Now I understand why we did it. Each round made us more professional, more confident and less afraid of standing up in front of people. By the third round I was calmer, I said less, and I went straight to what I bring to the team, which is exactly what an interview, a placement or a client meeting will ask of me.</p>
+          <p><b>Now what.</b> Next time, instead of waiting for a perfect plan, I will encourage the team to start on something, even if not every decision is made, and adjust as we go. I will push for clear owners and a simple "who posts what, and when" from the first week, because in a big team nobody assumes a job is theirs unless it is written down. I also want to measure which carousels get saved and shared most, and use that to decide what Meraki makes next. In my own design work I will keep starting with the meaning and the audience before opening Canva.</p>
+          <p><b>For my career.</b> Meraki gave me the core of a brand or content role in a digital marketing team: turning a brief into a visual identity, making it work across a deck and 59 slides of social media, and posting to real accounts with real audiences. It also gave me the professional skills around it: explaining design choices with evidence, offering options to a group, presenting with confidence, and owning a task when a team stalls. These are the skills I want to bring to an agency or in-house marketing team after college.</p>
+        </div>
+
+        <h3>References</h3>
+        <ol class="refs">
+          <li>Dunlosky, J., Rawson, K.A., Marsh, E.J., Nathan, M.J. and Willingham, D.T. (2013) 'Improving students' learning with effective learning techniques', <i>Psychological Science in the Public Interest</i>, 14(1), pp. 4–58.</li>
+          <li>Hollebeek, L.D. and Macky, K. (2019) 'Digital content marketing's role in fostering consumer engagement, trust, and value', <i>Journal of Interactive Marketing</i>, 45, pp. 27–41.</li>
+          <li>Keller, K.L. and Swaminathan, V. (2020) <i>Strategic brand management: building, measuring, and managing brand equity</i>. 5th edn. Harlow: Pearson.</li>
+          <li>Labrecque, L.I. and Milne, G.R. (2012) 'Exciting red and competent blue: the importance of color in marketing', <i>Journal of the Academy of Marketing Science</i>, 40(5), pp. 711–727.</li>
+          <li>Mayer, R.E. (2021) <i>Multimedia learning</i>. 3rd edn. Cambridge: Cambridge University Press.</li>
+          <li>Phillips, B.J., McQuarrie, E.F. and Griffin, W.G. (2014) 'How visual brand identity shapes consumer response', <i>Psychology &amp; Marketing</i>, 31(3), pp. 225–236.</li>
+          <li>Rolfe, G., Freshwater, D. and Jasper, M. (2001) <i>Critical reflection for nursing and the helping professions: a user's guide</i>. Basingstoke: Palgrave.</li>
+          <li>Salas, E., Shuffler, M.L., Thayer, A.L., Bedwell, W.L. and Lazzara, E.H. (2015) 'Understanding and improving teamwork in organizations: a scientifically based practical guide', <i>Human Resource Management</i>, 54(4), pp. 599–622.</li>
+          <li>Tuten, T.L. (2023) <i>Social media marketing</i>. 5th edn. London: Sage.</li>
+        </ol>
+
+        <footer class="pfoot"><a href="#" class="todesk">← Desktop</a><a href="#mixer-event" class="nextp" data-go="mixer-event">Next: 1st year 4th year Mixer →</a></footer>
+      </article>
+
+      <!-- ===== PROJECT 03: MIXER ===== -->
+      <article class="page" data-id="mixer-event" data-tab="1st year 4th year Mixer" data-badge="M" data-label="1st year 4th year Mixer event" data-folder="assets/folders/mixer.png" hidden>
+        <div class="crumbs"><span><a href="#" class="todesk">Desktop</a> › 1st year 4th year Mixer event</span><span class="mono">Project 03 / 03</span></div>
+        <div class="hero">
+          <div>
+            <p class="eyebrow mono">03 / Event project</p>
+            <h2>1st Year 4th Year Mixer</h2>
+            <p class="lead">A one-hour welcome event Meraki hosted for first-year Digital Marketing students on 4 November 2026. Four classmates were the event team. I drafted an event plan to help them, designed 50 bingo cards, made the presentation together with Zhasmin, kept track of what the slides still needed, and on the day Zhasmin and I talked first years through our projects.</p>
+          </div>
+          <figure class="photo big zoomable"><img data-src="assets/photos/mixer/photo-dsc01657.jpg" alt="Yuliia and Zhasmin, the Meraki Brand team, at the Mixer"><figcaption class="cap">Zhasmin and me, the Brand team, at the Mixer</figcaption></figure>
+        </div>
+        <dl class="facts">
+          <div><dt>Date</dt><dd>Wed 4 Nov 2026, 2–3pm</dd></div>
+          <div><dt>Audience</dt><dd>First-year Digital Marketing students</dd></div>
+          <div><dt>Hosted by</dt><dd>Meraki, 13 students</dd></div>
+          <div><dt>My work</dt><dd>Event plan draft, presentation, bingo cards</dd></div>
+        </dl>
+        <p class="privacy">The event was run by all of Meraki. This page shows the parts I made, or made with Zhasmin in the Brand team.</p>
+
+        <h3>How my part unfolded</h3>
+        <ol class="journey five">
+          <li><time>Early Oct</time><b>A draft to help</b><span>My plan, built on our lecture discussion</span></li>
+          <li><time>Late Oct</time><b>What we need</b><span>Every missing detail, with an owner and a deadline</span></li>
+          <li><time>Late Oct</time><b>The deck</b><span>Nine slides for the room and the tables</span></li>
+          <li><time>Late Oct</time><b>Bingo cards</b><span>50 cards, every one different</span></li>
+          <li class="key"><time>4 Nov</time><b>The Mixer</b><span>Talking first years through our work</span></li>
+        </ol>
+
+        <!-- ================= PART 1 ================= -->
+        <div class="part"><span class="mono">Part 1 · October</span><h3>Fixing the event we had</h3></div>
+        <p>We talked through the main points of the event together in a lecture, and I built a full draft plan on that discussion to help the event team. When we were first years, our own welcome event felt awkward, had no real focus, and none of us knew what to ask; the food was the part that worked. So my draft started from those three problems.</p>
+
+        <section class="art">
+          <header><span class="mono">Artefact 01 · October 2026</span><h4>My draft of the event plan</h4></header>
+          <div class="vs">
+            <div><s>Felt awkward</s><b>A moving icebreaker in the first five minutes, then small groups, so nobody has to speak to the whole room.</b></div>
+            <div><s>No focus</s><b>One theme, "What we wish we knew in first year", and the agenda on screen from minute one.</b></div>
+            <div><s>Didn't know what to ask</s><b>An anonymous question board, prompt cards on every table, and answers to the questions they wouldn't think to ask.</b></div>
+          </div>
+          <div class="artgrid">
+            <div class="artimgs">
+              <div class="thumbs two">
+                <figure class="doc zoomable"><img data-src="assets/photos/mixer/eventplan-1.jpg" alt="Event plan draft, page 1: the idea, run sheet and mini open day tables"></figure>
+                <figure class="doc zoomable"><img data-src="assets/photos/mixer/eventplan-2.jpg" alt="Event plan draft, page 2: who does what, prep timeline and things to check"></figure>
+              </div>
+              <p class="cap">The full draft: run sheet, three open-day tables, jobs for each team, prep timeline</p>
+            </div>
+            <div class="why"><p class="lbl mono">What it is</p><p>A two-page plan: a 60-minute run sheet, three "mini open day" tables with prompt cards (surviving first year, specialisms and careers, tools and portfolio), a job for each Meraki team, a prep timeline and a list of things to check.</p><p class="lbl mono">Why it's here</p><p>It shows how I think about an event from the guest's side, even though planning was not my job. I don't know how much of it the event team used.</p><p class="lbl mono">What it shows</p><p>I designed from our own experience as first years, so every part of the hour answers a problem we had. Small tables and prompt cards ("if nobody speaks, the host reads a card") take the pressure off speaking up. Strayhorn (2019) shows that a sense of belonging, with peers, in class and on campus, affects how well students adjust to college and even whether they stay. I also planned to keep photos and feedback as evidence that the event worked.</p></div>
+          </div>
+          <div class="plan2">
+            <div><p class="lbl mono">My draft (60 minutes)</p><ol class="mini"><li><time>0:00</time>Welcome, snacks, question board</li><li><time>0:05</time>Yes/no icebreaker</li><li><time>0:12</time>Meet Meraki</li><li><time>0:20</time>Where the course takes you</li><li><time>0:28</time>Kahoot quiz</li><li><time>0:36</time>Mini open day, three tables</li><li><time>0:50</time>Answer the question board</li><li><time>0:57</time>Goal card and close</li></ol></div>
+            <div class="fin"><p class="lbl mono">The plan on the day, from our slides</p><ol class="mini"><li><time>2:00</time>Welcome, cake, find a table</li><li><time>2:05</time>Bingo and prize giveaway</li><li><time>2:25</time>Mini open day: our work</li><li><time>2:50</time>Favourite module live poll</li><li><time>3:00</time>Feedback and goodbye</li></ol></div>
+          </div>
+          <p class="src">The event team's final plan shared the core of my draft (food on arrival, a game to break the ice, a mini open day with our real work, feedback at the close) and was simpler: five steps instead of eight. In real life we started a bit late, so the times moved.</p>
+          <p class="crit"><b>Looking critically.</b> My draft was built on our own memories of first year, which is the experience of one small class. Getz and Page (2020) put the attendee's experience at the centre of event design, and the honest gap in my plan is that I never asked any current first years what they wanted from the hour. A two-question poll in their class beforehand would have tested my assumptions instead of relying on memory.</p>
+        </section>
+
+        <!-- ================= PART 2 ================= -->
+        <div class="part"><span class="mono">Part 2 · Late October</span><h3>Turning a plan into a to-do list</h3></div>
+
+        <section class="art">
+          <header><span class="mono">Artefact 02 · late October 2026</span><h4>What we need, and the presentation outline</h4></header>
+          <div class="artgrid">
+            <div class="artimgs">
+              <div class="thumbs two">
+                <figure class="doc zoomable"><img data-src="assets/photos/mixer/needs-1.jpg" alt="What we need, page 1: what we know and the presentation outline"></figure>
+                <figure class="doc zoomable"><img data-src="assets/photos/mixer/needs-3.jpg" alt="What we need, page 3: what we need from people, with owners and deadlines"></figure>
+              </div>
+              <div class="thumbs two">
+                <figure class="doc zoomable"><img data-src="assets/photos/mixer/needs-2.jpg" alt="What we need, page 2: slide by slide outline"></figure>
+                <figure class="doc zoomable"><img data-src="assets/photos/mixer/needs-4.jpg" alt="What we need, page 4: Brand team jobs and questions for the team"></figure>
+              </div>
+            </div>
+            <div class="why"><p class="lbl mono">What it is</p><p>Once the event team's plan was agreed, Zhasmin and I drafted the deck with yellow "NEEDED" boxes on every slide still missing information. I wrote this document to go with it: what we already knew, a slide-by-slide outline, twelve things we needed from people with a suggested owner and deadline for each, and four open questions for the whole team.</p><p class="lbl mono">Why it's here</p><p>In a 13-person team, getting the right information from the right person in time was harder than the design. Until the last minute, Zhasmin and I did not know exactly what the presentation needed to include, so this document was my way of pulling every open question into one place.</p><p class="lbl mono">What it shows</p><p>It shows project coordination: room, host names, running order, bingo rules, poll questions, food and dietary labels, winners and the feedback form all tracked in one place. It also shows care with other people's work: before any placement project went on the "best work" slides, I asked each person to check their employer was happy for it to be shown. Bowdin et al. (2023) describe this kind of detailed planning as what makes an event run smoothly, even though guests never see it.</p></div>
+          </div>
+        </section>
+
+        <!-- ================= PART 3 ================= -->
+        <div class="part"><span class="mono">Part 3 · 4 November</span><h3>Designing for a room, not a page</h3></div>
+
+        <section class="art">
+          <header><span class="mono">Artefact 03 · 4 November 2026</span><h4>The event presentation</h4></header>
+          <div class="thumbs two">
+            <figure class="photo zoomable"><img data-src="assets/photos/mixer/photo-dsc01663.jpg" alt="The first year mixer title slide on a screen in the room"><figcaption class="cap">The title slide as first years arrived</figcaption></figure>
+            <figure class="photo zoomable"><img data-src="assets/photos/mixer/photo-dsc01643.jpg" alt="Pointing to a project on the our best work slide during the mini open day"><figcaption class="cap">The best work slides at the tables</figcaption></figure>
+          </div>
+          <div class="carousel wide" aria-label="Mixer presentation, 9 slides">
+            <div class="track">
+              <figure class="zoomable"><img data-src="assets/photos/mixer/mx-01.jpg" alt="Mixer presentation, slide 1: first year mixer"></figure><figure class="zoomable"><img data-src="assets/photos/mixer/mx-02.jpg" alt="Mixer presentation, slide 2: hi, we're meraki"></figure><figure class="zoomable"><img data-src="assets/photos/mixer/mx-03.jpg" alt="Mixer presentation, slide 3: today's plan"></figure><figure class="zoomable"><img data-src="assets/photos/mixer/mx-04.jpg" alt="Mixer presentation, slide 4: what's your favourite module so far? (live poll)"></figure><figure class="zoomable"><img data-src="assets/photos/mixer/mx-05.jpg" alt="Mixer presentation, slide 5: mini open day"></figure><figure class="zoomable"><img data-src="assets/photos/mixer/mx-06.jpg" alt="Mixer presentation, slide 6: thanks for coming (feedback QR code)"></figure><figure class="zoomable"><img data-src="assets/photos/mixer/mx-07.jpg" alt="Mixer presentation, slide 7: our best work, part 1"></figure><figure class="zoomable"><img data-src="assets/photos/mixer/mx-08.jpg" alt="Mixer presentation, slide 8: our best work, part 2"></figure><figure class="zoomable"><img data-src="assets/photos/mixer/mx-09.jpg" alt="Mixer presentation, slide 9: and more"></figure>
+            </div>
+            <div class="cnav"><button class="cprev" aria-label="Previous slides">‹</button><span class="ccount"></span><button class="cnext" aria-label="Next slides">›</button></div>
+          </div>
+          <div class="why cols"><div><p class="lbl mono">What it is</p><p>Nine slides in two parts: six for the front of the room (welcome, who we are, the plan, a live Mentimeter poll, the mini open day and a feedback QR code), and three "our best work" slides showing twelve projects from across the class, which played on screens at the tables.</p></div><div><p class="lbl mono">Why it's here</p><p>It is the Meraki identity working live, in a room, rather than on a phone.</p></div><div><p class="lbl mono">What it shows</p><p>Slides on a wall are read from across a room in a few seconds, so each one carries one message and the QR codes are the largest thing on screen, with the join code underneath in case scanning fails. Following Mayer's (2021) signalling principle, the times and step numbers are picked out in azure so the structure of the hour is clear at a glance. Every best-work piece has the same simple label, who it was for and what it was, so first years could see what they would be able to do by fourth year.</p></div></div>
+        </section>
+
+        <section class="art">
+          <header><span class="mono">Artefact 04 · 4 November 2026</span><h4>50 bingo cards</h4></header>
+          <figure class="mock zoomable"><img data-src="assets/photos/mixer/bingo-mock.jpg" alt="Mockup: three Meraki first year bingo cards, numbered 01, 02 and 04"></figure>
+          <div class="artgrid">
+            <figure class="photo zoomable"><img data-src="assets/photos/mixer/photo-dsc01705.jpg" alt="The printed bingo cards on a table at the Mixer"><figcaption class="cap">The printed cards on the day</figcaption></figure>
+            <div class="why"><p class="lbl mono">What it is</p><p>Fifty numbered bingo cards in the Meraki colours, each with a different set of 24 numbers from 1 to 100 and the Meraki mark as the free square, laid out three to an A4 page for printing.</p><p class="lbl mono">What it shows</p><p>Bingo was one of the activities on the day, with prizes for the winners. It gave a room of new students something to do together before anyone was asked to talk. Every card being different meant all 50 could play at once without two matching cards, and the numbers made a winning card quick to check. Designing them in the brand meant even a game reminded first years who was hosting.</p></div>
+          </div>
+        </section>
+
+        <!-- ================= PART 4 ================= -->
+        <div class="part"><span class="mono">Part 4 · 4 November</span><h3>On the day</h3></div>
+        <p>During the mini open day, Zhasmin and I sat with first years and talked them through our projects, what we were working on in Meraki, and how the course was going for us. It was the part of the hour my draft was built around: first years hearing from students a few years ahead of them, with real work on the screen.</p>
+        <div class="shots">
+          <figure class="zoomable s2"><img data-src="assets/photos/mixer/photo-dsc02200.jpg" alt="Group photo of Meraki members and students at the Mixer"><figcaption class="sc">The whole group at the Mixer</figcaption></figure>
+          <figure class="zoomable s4"><img data-src="assets/photos/mixer/photo-dsc02157.jpg" style="object-position:12% 50%" alt="Zhasmin and Yuliia talking first years through projects at a table"><figcaption class="sc">Zhasmin and me with first years at the mini open day</figcaption></figure>
+        </div>
+        <p class="src">Photos from the event.</p>
+        <p class="crit"><b>Looking critically.</b> We did collect feedback through a form at the end, so first years had their say on the hour. Where we fell short was the small practical details. We baked for everyone but did not think about forks and knives, and we printed 50 bingo cards but forgot pens to mark them. Nobody minded much, but these are exactly the things guests notice. Bowdin et al. (2023) treat logistics as a core part of event planning, not an extra, and next time I would write a simple kit list and check it the day before.</p>
+
+        <!-- ================= LEARNING ================= -->
+        <h3>What I'm taking from the Mixer</h3>
+        <div class="scroll">
+          <table class="skills stack">
+            <thead><tr><th>Skill</th><th>Evidence</th><th>Where it transfers</th></tr></thead>
+            <tbody>
+              <tr><td>Event planning</td><td>Draft plan to help the event team: run sheet, tables, roles, prep timeline</td><td>Event and experiential marketing</td></tr>
+              <tr><td>Coordination</td><td>Needs list with owners, deadlines and open questions</td><td>Account and project management</td></tr>
+              <tr><td>Presentation design</td><td>Nine slides designed to be read across a room</td><td>Events, pitches, client presentations</td></tr>
+              <tr><td>Print design</td><td>50 unique bingo cards, three per A4 page</td><td>Event collateral and print production</td></tr>
+              <tr><td>Talking about our work</td><td>Walking first years through our projects with Zhasmin</td><td>Pitching, open days, client meetings</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Reflection</h3>
+        <div class="refl full">
+          <p><b>What happened.</b> Event planning belonged to four classmates. I wanted to help, so after we talked through the main points in a lecture I wrote a full draft plan built on that discussion. Then I designed 50 bingo cards, made the presentation together with Zhasmin, wrote a document listing everything the slides still needed, and on the day we sat with first years and talked them through our projects. I used Rolfe, Freshwater and Jasper's (2001) "What? So what? Now what?" questions to look back on it.</p>
+          <p><b>So what.</b> Communication was harder than the design. Until the last minute Zhasmin and I did not know exactly what the presentation needed to include, even though we kept asking. Writing the needs document helped, because every open question had a name and a date next to it, but it was still messy: answers came in late and in different places, and we were changing slides almost up to the start. It was a stressful few days, and it showed me how quickly a 13-person team loses track of who is deciding what. Salas et al. (2015) describe coordination, knowing who does what and when, as a core condition of teamwork, and this was the same gap I saw in Meraki's social media.</p>
+          <p>My draft had eight parts in an hour; the event on the day had five, and we started a bit late, so the times moved too. That taught me that a plan only works if the team can deliver it on the day, and that real events never run exactly to the minute. The part I cared about most, first years hearing from students a few years ahead of them with real work on the screen, did happen, and sitting at those tables was the best part of the hour for me.</p>
+          <p><b>Now what.</b> Next time I would agree at the very start who decides the content of the presentation and by when, so the design team is not waiting on answers. I would share one simple running order with everyone a few days before, and keep a short buffer in the timings. I would also turn the small details into a kit list, from forks and knives to pens for the bingo cards, and check it the day before.</p>
+          <p><b>For my career.</b> Events are a big part of marketing, from launches to open days, and the Mixer showed me the parts nobody sees: chasing information, designing collateral that works in a room, and adapting when timings slip. It also gave me practice at talking about my work to strangers, which is what open days, client meetings and interviews all ask for. The lesson I will take into any marketing team is to agree who decides what, and how success will be measured, before the work starts.</p>
+        </div>
+
+        <h3>References</h3>
+        <ol class="refs">
+          <li>Bowdin, G., Allen, J., Harris, R., Jago, L., O'Toole, W. and McDonnell, I. (2023) <i>Events management</i>. 4th edn. Abingdon: Routledge.</li>
+          <li>Getz, D. and Page, S.J. (2020) <i>Event studies: theory, research and policy for planned events</i>. 4th edn. Abingdon: Routledge.</li>
+          <li>Mayer, R.E. (2021) <i>Multimedia learning</i>. 3rd edn. Cambridge: Cambridge University Press.</li>
+          <li>Rolfe, G., Freshwater, D. and Jasper, M. (2001) <i>Critical reflection for nursing and the helping professions: a user's guide</i>. Basingstoke: Palgrave.</li>
+          <li>Salas, E., Shuffler, M.L., Thayer, A.L., Bedwell, W.L. and Lazzara, E.H. (2015) 'Understanding and improving teamwork in organizations: a scientifically based practical guide', <i>Human Resource Management</i>, 54(4), pp. 599–622.</li>
+          <li>Strayhorn, T.L. (2019) <i>College students' sense of belonging: a key to educational success for all students</i>. 2nd edn. New York: Routledge.</li>
+        </ol>
+
+        <footer class="pfoot"><a href="#" class="todesk">← Desktop</a><a href="#read-before-use" class="nextp" data-go="read-before-use">Back to: read before use →</a></footer>
+      </article>
+
+    </div>
+    <a href="#" class="deskbtn todesk" aria-label="Back to the desktop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span class="dl">Desktop</span></a>
+    <div class="rail" id="rail" aria-hidden="true"><div class="thumb" id="thumb"></div></div>
+  </div>
+</section>
+
+<!-- ===== read before use.docx (word-processor style window) =====
+     Edit the text inside <div class="sheet"> below. -->
+<section class="docwin" id="docwin" hidden aria-label="read before use.docx">
+  <div class="dbar">
+    <span class="lights"><button class="l-close" id="dClose" aria-label="Close"></button><button class="l-min" id="dMin" aria-label="Minimise"></button><button class="l-max" id="dMax" aria-label="Full size"></button></span>
+    <span class="dtitle"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1h7l4 4v9a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1Z" fill="#fff" stroke="#3f6fb6"/><path d="M4 8h6M4 10.5h6M4 13h4" stroke="#3f6fb6"/></svg>read before use.docx</span>
+  </div>
+  <div class="ribbon" aria-hidden="true">
+    <div class="rtabs"><span class="on">Home</span><span>Insert</span><span>Draw</span><span>Design</span><span>Layout</span><span>References</span><span>Review</span><span>View</span></div>
+    <div class="rtools">
+      <span class="sel fs1">Aptos (Body)</span><span class="sel fs2">12</span><i class="sep"></i>
+      <b class="rb">B</b><b class="rb it">I</b><b class="rb un">U</b><i class="sep"></i>
+      <span class="rb al"><i></i><i></i><i></i></span><span class="rb al c"><i></i><i></i><i></i></span><i class="sep hide-s"></i>
+      <span class="sty hide-s on">Normal</span><span class="sty hide-s">Heading 1</span><span class="sty hide-s">Title</span>
+    </div>
+  </div>
+  <div class="canvas" tabindex="0" role="region" aria-label="Read before use document">
+    <div class="sheet" id="sheet">
+      <h1>Read before use</h1>
+      <p class="sub">A quick hello, and how to find your way around.</p>
+
+      <h2>Hi, I'm Yuliia</h2>
+      <p>I'm a final-year BA (Hons) Digital Marketing student at TU Dublin Blanchardstown.</p>
+      <p>Last year I got my first real taste of the industry on my work placement, and it was an amazing experience. This year I've been putting it into practice: real clients, a real agency team, and an event we ran ourselves. This portfolio is where all of that lives.</p>
+
+      <h2>How to use this portfolio</h2>
+      <ol>
+        <li><b>Open a project.</b> Double-click any folder on the desktop (on a phone, just tap it).</li>
+        <li><b>Projects open in a browser.</b> Each one opens as a tab. Use the <b>+</b> next to the tabs to open another project, then switch between them like normal tabs.</li>
+        <li><b>Scroll down.</b> Every page covers what we did, my part, the work itself, and what I learned. At the bottom, <b>Next</b> takes you to the following project.</li>
+        <li><b>Back to the desktop.</b> Click the <b>← Desktop</b> button in the bottom-left corner of any page, or the yellow button on the window. The red button closes the browser.</li>
+        <li><b>The dock works too.</b> The envelope brings you back to this note, and the cursor shows you where the projects are.</li>
+      </ol>
+
+      <h2>What's on the desktop</h2>
+      <ul>
+        <li><b>Client Project - STLR:</b> my consultancy project for TU Dublin's STLR team, from research to a proposal the client approved.</li>
+        <li><b>Meraki - Our Digital marketing agency:</b> the agency our class of 13 set up and runs together.</li>
+        <li><b>1st year 4th year Mixer event:</b> the welcome event Meraki hosted for first-year students.</li>
+      </ul>
+
+      <h2>What connects them</h2>
+      <p>The three projects show me in three roles a marketer moves between: a consultant for a real client (STLR), a brand and content designer inside an agency team (Meraki), and a collaborator behind an event (the Mixer). The same habits run through all of them. I start from evidence about the audience, I try to give people one clear message, and I build things a team can actually keep up with. The same challenge runs through them too: communication in a team, and knowing who decides what. Each project page ends with what I learned and how it transfers to a career in digital marketing.</p>
+
+      <p class="sign">Enjoy,<br><span>Yuliia</span></p>
+    </div>
+  </div>
+  <div class="dstatus" aria-hidden="true"><span>Page 1 of 1</span><span id="wc"></span><span class="hide-s">English (Ireland)</span><span class="grow"></span><span>100%</span></div>
+</section>
+
+<!-- ===== full-size viewer for artefacts ===== -->
+<div class="lb" id="lb" hidden role="dialog" aria-label="Artefact viewer">
+  <button class="lbx" id="lbClose" aria-label="Close">×</button>
+  <button class="lbn lbp" id="lbPrev" aria-label="Previous">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lbn lbf" id="lbNext" aria-label="Next">›</button>
+</div>
+
+<footer class="dock" aria-label="Dock">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gBin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9ecf1"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd4dc"/></linearGradient></defs></svg>
+  <button class="dk" id="dkDesk" aria-label="Show desktop" title="Desktop">
+    <span class="tile t-blue"><img src="assets/dock/folder.png" alt=""></span>
+    <i class="run on"></i>
+  </button>
+  <button class="dk" id="dkBrowser" aria-label="Show me the projects" title="Projects">
+    <span class="tile t-bone"><img src="assets/dock/cursor.png" alt=""></span>
+    
+  </button>
+  <button class="dk" id="dkMail" aria-label="Open read before use" title="read before use">
+    <span class="tile t-blue"><img src="assets/dock/envelope.png" alt=""></span>
+  <i class="run" id="runD"></i>
+  </button>
+  <span class="dsep"></span>
+  <button class="dk" id="dkTrash" aria-label="Trash" title="Trash">
+    <svg viewBox="0 0 48 48"><path d="M13 13h22l-2.2 28a3 3 0 0 1-3 2.8H18.2a3 3 0 0 1-3-2.8Z" fill="url(#gBin)" stroke="#aeb5c0" stroke-width=".8"/><rect x="11" y="9.5" width="26" height="4.5" rx="2" fill="#f4f6f9" stroke="#aeb5c0" stroke-width=".8"/><path d="M19 18.5l.8 21M24 18.5v21M29 18.5l-.8 21" stroke="#b9c0cb" stroke-width="1.3" stroke-linecap="round"/></svg>
+  </button>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
